@@ -47,8 +47,14 @@ Pipelines.InsertAfter(Docs.Api, "Aliases",
     Documents(Docs.Api),
     Where(
         @doc.String(CodeAnalysisKeys.Kind) == "NamedType"
-        && @doc.DocumentList(CodeAnalysisKeys.Attributes)
-            .Any(attr => attr.String(CodeAnalysisKeys.Name) == "CakeAliasCategoryAttribute")
+        && (
+            @doc.DocumentList(CodeAnalysisKeys.Attributes)?.Any(attr => attr.String(CodeAnalysisKeys.Name) == "CakeAliasCategoryAttribute") == true
+            || @doc.DocumentList(CodeAnalysisKeys.Members)?.Any(member =>
+                member.String(CodeAnalysisKeys.Kind) == "Method"
+                && member.DocumentList(CodeAnalysisKeys.Attributes)?.Any(attr =>
+                    attr.String(CodeAnalysisKeys.Name) == "CakeMethodAliasAttribute"
+                    || attr.String(CodeAnalysisKeys.Name) == "CakePropertyAliasAttribute") == true) == true
+        )
     )
 );
 
@@ -59,7 +65,10 @@ Pipelines.InsertAfter("Aliases", "DslAliases",
             .Where(attr => attr.String(CodeAnalysisKeys.Name) == "CakeAliasCategoryAttribute")
             .Select(attr => attr.Get<Microsoft.CodeAnalysis.AttributeData>(CodeAnalysisKeys.AttributeData).ConstructorArguments.FirstOrDefault().Value)
             .Distinct(),
-        Documents("Aliases")
+        Documents("Aliases"),
+        Where(
+            @doc.DocumentList(CodeAnalysisKeys.Attributes)?.Any(attr => attr.String(CodeAnalysisKeys.Name) == "CakeAliasCategoryAttribute") == true
+        )
     ),
     Meta(
         "ContainsBuiltInAliases",
