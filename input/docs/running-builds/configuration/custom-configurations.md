@@ -1,9 +1,6 @@
 Order: 30
 Description: Custom configurations
 ---
-:::{.alert .alert-warning}
-Configuration is currently not supported for [Cake Frosting].
-:::
 
 Besides the built-in configurations that are available in Cake, it is possible to use custom configurations.
 
@@ -16,6 +13,15 @@ The section and the key need to be separated by an underscore (`_`). Access to c
 
 ```csharp
 var value = Context.Configuration.GetValue("MySection_MyKey");
+```
+
+In Cake Frosting, access the configuration through the build context:
+
+```csharp
+public override void Run(BuildContext context)
+{
+    var value = context.Configuration.GetValue("MySection_MyKey");
+}
 ```
 
 # Setting a configuration value
@@ -46,6 +52,8 @@ MyKey=MyValue</code></pre>
             <pre><code class="language-sh hljs"># provide the setting as option to the command line
 # by separating section and key with an underscore.
 dotnet cake build.cake --MySection_MyKey=MyValue</code></pre>
+            <pre><code class="language-sh hljs"># Cake Frosting
+dotnet run -- --MySection_MyKey=MyValue</code></pre>
         </p>
     </div>
 </div>

@@ -4,11 +4,7 @@ RedirectFrom:
   - docs/fundamentals/configuration
 ---
 
-:::{.alert .alert-warning}
-Configuration is currently not supported for [Cake Frosting].
-:::
-
-[Cake .NET Tool] supports the concept of external configuration, to allow the internals of how Cake operates to be controlled, based on a specified priority, from either:
+[Cake .NET Tool] and [Cake Frosting] support external configuration, allowing the internals of how Cake operates to be controlled, based on a specified priority, from either:
 
 * Environment variables
 * A configuration file
@@ -72,6 +68,26 @@ Finally, you can specify an input parameter directly to Cake, in the following f
 ```
 
 Passing a configuration value directly to Cake will override the same configuration value stored within an environment variable and also any stored in a local configuration file.
+
+# Cake Frosting host configuration
+
+Cake Frosting also lets you set configuration values while creating the Cake host. Use `UseCakeSetting` with the configuration key and value:
+
+```csharp
+return new CakeHost()
+    .UseCakeSetting("settings_showprocesscommandline", bool.TrueString)
+    .Run(args);
+```
+
+Some commonly used settings have strongly typed helpers. For example, use `SetToolPath` to configure the tools directory:
+
+```csharp
+return new CakeHost()
+    .SetToolPath("./tools")
+    .Run(args);
+```
+
+Configuration values that only affect Cake scripts, such as addin loading and script compilation, do not apply to Cake Frosting projects.
 
 [Cake .NET Tool]: /docs/running-builds/runners/dotnet-tool
 [Cake runner for .NET Framework]: /docs/running-builds/runners/deprecated/cake-runner-for-dotnet-framework

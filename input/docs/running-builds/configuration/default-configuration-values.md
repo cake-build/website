@@ -5,11 +5,11 @@ RedirectFrom:
   - docs/fundamentals/default-configuration-values
 ---
 
-:::{.alert .alert-warning}
-Configuration is currently not supported for [Cake Frosting].
-:::
+The following shows the configuration options available in [Cake .NET Tool] and [Cake Frosting], as well as their default values.
 
-The following shows all of the configuration options currently available in [Cake .NET Tool] as well as their default values.
+:::{.alert .alert-info}
+Options related to loading addins, modules, or compiling and caching scripts apply only to Cake .NET Tool. Cake Frosting projects reference addins and modules as NuGet packages and are compiled as regular .NET applications.
+:::
 
 Refer to [set configuration values](/docs/running-builds/configuration/set-configuration-values) for instructions on using a config file.
 
@@ -339,6 +339,14 @@ _Default value:_ `false`
 
 _Valid values:_ `true`, `false`
 
+In Cake Frosting this can also be configured while creating the host:
+
+```csharp
+new CakeHost()
+    .UseCakeSetting("settings_showprocesscommandline", bool.TrueString)
+    .Run(args);
+```
+
 <ul class="nav nav-tabs">
     <li class="active"><a data-toggle="tab" href="#env7">Environment variable name</a></li>
     <li><a data-toggle="tab" href="#config7">Config file contents</a></li>
@@ -410,6 +418,14 @@ SkipVerification=true</code></pre>
 This allows the configuration of the tools folder which is used by Cake when restoring tools.
 
 _Default value:_ `./tools`
+
+In Cake Frosting this can also be configured while creating the host:
+
+```csharp
+new CakeHost()
+    .SetToolPath("./tools")
+    .Run(args);
+```
 
 <ul class="nav nav-tabs">
     <li class="active"><a data-toggle="tab" href="#env9">Environment variable name</a></li>
