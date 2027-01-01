@@ -124,7 +124,7 @@ EnableScriptCache=true</code></pre>
 Available since Cake `2.2.0`.
 :::
 
-This allows the configuration of the folder which is used by [Cake .NET Tool] when caching compiled scrips.
+This allows the configuration of the folder which is used by [Cake .NET Tool] when caching compiled scripts.
 
 _Default value:_ `./tools/cache`
 
